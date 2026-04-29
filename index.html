@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="description" content="Personal investment strategy dashboard grounded in current market themes." />
+  <title>Strategy</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+
+    <header class="topbar">
+      <div>
+        <h1>Personal investment strategy</h1>
+        <p class="sub">Grounded in market themes &middot; April 2026</p>
+      </div>
+      <span id="regimeBadge" class="badge">Balanced</span>
+    </header>
+
+    <section class="controls card-secondary">
+      <div class="grid-3">
+        <div class="field">
+          <label>Forecast horizon</label>
+          <select id="horizon">
+            <option value="6">6 months &mdash; tactical</option>
+            <option value="12" selected>12 months &mdash; base case</option>
+            <option value="36">3 years &mdash; cycle</option>
+            <option value="60">5 years &mdash; strategic</option>
+            <option value="120">10 years &mdash; secular</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Risk tolerance &middot; <span id="riskOut" class="val">5</span>/10</label>
+          <input type="range" min="1" max="10" step="1" value="5" id="risk" />
+        </div>
+        <div class="field">
+          <label>Aggression &middot; <span id="aggOut" class="val">5</span>/10</label>
+          <input type="range" min="1" max="10" step="1" value="5" id="agg" />
+        </div>
+      </div>
+      <div class="grid-2 mt">
+        <div class="field">
+          <label>Include (tickers, comma-separated)</label>
+          <input type="text" id="include" placeholder="e.g. NVDA, MSFT, VRT" />
+        </div>
+        <div class="field">
+          <label>Avoid (tickers or sectors)</label>
+          <input type="text" id="avoid" placeholder="e.g. TSLA, tobacco, oil majors" />
+        </div>
+      </div>
+      <div class="reset-row">
+        <button id="resetBtn" class="ghost-btn">Reset to defaults</button>
+        <span id="savedHint" class="saved-hint">Settings saved</span>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <div class="metric">
+        <p class="metric-label">Expected return</p>
+        <p class="metric-val" id="retOut">7.8%</p>
+        <p class="metric-sub" id="retSub">annualized, 12m</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Volatility</p>
+        <p class="metric-val" id="volOut">12%</p>
+        <p class="metric-sub">std dev, annualized</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Max drawdown</p>
+        <p class="metric-val" id="ddOut">&minus;18%</p>
+        <p class="metric-sub">stress estimate</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Sharpe (est.)</p>
+        <p class="metric-val" id="shOut">0.55</p>
+        <p class="metric-sub">vs 3.6% cash</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Asset allocation</h2>
+      <div id="allocRows"></div>
+    </section>
+
+    <section class="card">
+      <h2>Equity theme tilts</h2>
+      <p class="card-sub">Where the equity sleeve leans, based on AI capex, energy security, defense, and rate sensitivity.</p>
+      <div id="themeRows"></div>
+    </section>
+
+    <section class="card">
+      <h2>Watchlist</h2>
+      <p class="card-sub">Default names tilted to active themes. Edit Include or Avoid above to change.</p>
+      <div id="watchGrid" class="watch-grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>Macro signals driving this strategy</h2>
+      <ul class="bullets">
+        <li>Fed at 3.50&ndash;3.75%, market pricing fewer cuts after Iran energy shock; Powell term ends May 15</li>
+        <li>AI capex from hyperscalers still accelerating &mdash; $5&ndash;8T projected through 2030</li>
+        <li>Strait of Hormuz disruption keeping oil and inflation risk elevated</li>
+        <li>Credit spreads at 20-year tights &mdash; limited cushion in high-yield</li>
+        <li>NATO 5%-of-GDP defense commitment by 2035; European defense buildout ongoing</li>
+        <li>EM equities (Korea, Taiwan) leading on AI; USD weaker structurally</li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <p>Educational framework, not personalized advice. Forward returns are model estimates, not guarantees. Talk to a licensed advisor before deploying real capital.</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
